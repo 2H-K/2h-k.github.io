@@ -6,7 +6,7 @@ categories: ["872", 计网]
 tags: [IP分片, MTU, ARP, ICMP, 片偏移, ping, traceroute]
 ---
 
-> **位置**：[总索引](/posts/872-index/)｜**上游**：[IP 与 CIDR](/posts/872-net-08-ip-cidr/)｜**下游**：[综合拓扑专题](/posts/872-net-10-topology/)（10）
+> **位置**：[总索引](/posts/872-index/)｜**上游**：[IP 与 CIDR](/posts/872-net-08-ip-cidr/)｜**下游**：[综合题](/posts/872-net-10-topology/)（10）
 
 ## 1. 这一篇会怎么考
 
