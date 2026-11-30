@@ -9,7 +9,7 @@ math: true
 > 适用范围：数二（高数 + 线代）。数二高数不考：空间解析几何、三重积分、曲线/曲面积分、无穷级数。
 > 每章结构：定义定理 → 判定流程 → 例题 → 易错点。速查表只留三处：极限选法（§1.5.2）、定积分应用（§3.4.1）、二重积分（§5.5）；公式在各自章节内，防算错自检清单见文末附录。
 > 用法：第一遍读定义和判定流程；做题卡住时查对应速查表；考前只看绿色结论和章末易错点；进考场前 30 分钟只过附录（防算错自检清单）。
-> 索引：极限选法 §1.5.2；中值定理法 §1.5.4；辅助函数构造 §2.4；充要性证明骨架 §2.4.1；反证法 §2.4.2；单点导数→邻域性态 §2.5；分离参数求范围 §2.5；反例库 §1.7；含参变限积分 §3.2；定积分应用 §3.4.1；二重积分选法 §5.5；几何条件建模 §6.1.1；物理条件建模（变加速、流出） §6.1.1；积分关系建方程 §6.1.2；防算错自检清单 附录。
+> 索引：极限选法 §1.5.2；中值定理法 §1.5.4；辅助函数构造 §2.4；充要性证明骨架 §2.4.1；反证法 §2.4.2；单点导数→邻域性态 §2.5；分离参数求范围 §2.5；反例库 §1.7；含参变限积分 §3.2；区间反射换元（$x\to a+b-x$、余角互换） §3.2；定积分应用 §3.4.1；二重积分选法 §5.5；几何条件建模 §6.1.1；物理条件建模（变加速、流出） §6.1.1；积分关系建方程 §6.1.2；防算错自检清单 附录。
 > 题型分布：极限计算（选择/填空高频）、中值定理证明、一元积分计算与应用、多元偏导/全微分、二重积分、微分方程。定积分应用重点：旋转体体积、弧长与旋转面、质心，以及做功/水压力/引力三类物理微元（§3.4）。
 
 > 全文颜色约定：<span class="hl-red">红色 = 符号 / 易错</span>，<span class="hl-orange">橙色 = 条件 / 区别</span>，<span class="hl-green">绿色 = 结论 / 必背</span>，<span class="hl-blue">蓝色 = 定义 / 基本关系</span>。
@@ -1336,11 +1336,59 @@ $$\int_{-a}^a f(x)dx=\begin{cases}2\int_0^a f\,dx,&f\text{ 为偶}\\0,&f\text{ �
 
 </div>
 
+**区间反射换元（下面两条绿色公式的母技巧）**：
+
+<div class="hl-green" markdown="1">
+
+$$\int_a^b f(x)dx=\int_a^b f(a+b-x)dx$$
+
+</div>
+
+**为什么成立**：令 $t=a+b-x$，则 $dt=-dx$；$x=a$ 时 $t=b$，$x=b$ 时 $t=a$：
+
+$$\int_a^b f(x)dx=\int_b^a f(a+b-t)(-dt)=\int_a^b f(a+b-t)dt$$
+
+上下限交换产生的负号恰好抵掉 $dt=-dx$ 的负号。直观：把区间 $[a,b]$ 左右翻转，$\theta$ 与它的"镜像点" $a+b-\theta$ 在区间里地位完全平等，积分值不变——<span class="hl-orange">变的只是被积函数的写法，不变的是积分的值</span>。这就制造出一个"等于原式 $I$ 的新式子"，与循环型分部积分（§3.1）是同一套路：<span class="hl-green">把 $I$ 当未知量，造第二个含 $I$ 的方程，相加或移项解出 $I$</span>。
+
+**特例一（$[0,\pi]$ 上，$x\to\pi-x$）⇒ 消掉因子 $x$**：
+
 <div class="hl-green" markdown="1">
 
 $$\int_0^\pi xf(\sin x)dx=\frac{\pi}{2}\int_0^\pi f(\sin x)dx$$
 
 </div>
+
+推导：记 $I=\int_0^\pi xf(\sin x)dx$。反射 $x\to\pi-x$，注意 $\sin(\pi-x)=\sin x$（$\sin$ 在 $[0,\pi]$ 上关于中点 $\frac\pi2$ 对称，反射后**不变**）：
+
+$$I=\int_0^\pi(\pi-x)f(\sin(\pi-x))dx=\int_0^\pi(\pi-x)f(\sin x)dx$$
+
+与原式相加，$x$ 恰好对消：
+
+$$2I=\int_0^\pi\pi f(\sin x)dx\ \Rightarrow\ I=\frac\pi2\int_0^\pi f(\sin x)dx$$
+
+<span class="hl-red">适用信号</span>：被积函数是"$x\cdot$（只含 $\sin x$ 的式子）"，那个碍事的 $x$ 就是这样消掉的。
+
+**特例二（$[0,\frac\pi2]$ 上，$\theta\to\frac\pi2-\theta$）⇒ $\sin$ 与 $\cos$ 角色互换**：
+
+$$\int_0^{\pi/2}f(\sin\theta)d\theta=\int_0^{\pi/2}f(\cos\theta)d\theta$$
+
+推导：反射 $\theta\to\frac\pi2-\theta$，由诱导公式 $\sin(\frac\pi2-\theta)=\cos\theta$、$\cos(\frac\pi2-\theta)=\sin\theta$，被积函数里的 $\sin$ 全部变成 $\cos$，而积分值不变。这就是"余角互换"：$\theta$ 和 $\frac\pi2-\theta$ 互为余角，在 $[0,\frac\pi2]$ 上地位平等。
+
+华里士公式中 $\int_0^{\pi/2}\sin^n=\int_0^{\pi/2}\cos^n$ 这一半**不用单独背**，就是特例二取 $f(u)=u^n$。（另一半的递推公式仍需背，见下。）
+
+**经典例（互换后相加，分子分母对消）**：求 $I=\displaystyle\int_0^{\pi/2}\frac{\sin\theta}{\sin\theta+\cos\theta}d\theta$。
+
+解：对 $I$ 用特例二（余角互换），$\sin\leftrightarrow\cos$：
+
+$$I=\int_0^{\pi/2}\frac{\cos\theta}{\cos\theta+\sin\theta}d\theta$$
+
+注意分母 $\sin\theta+\cos\theta$ 互换后还是它自己，只有分子换了角色。两式**相加**，分子恰好凑出分母：
+
+$$2I=\int_0^{\pi/2}\frac{\sin\theta+\cos\theta}{\sin\theta+\cos\theta}d\theta=\int_0^{\pi/2}1\,d\theta=\frac\pi2\ \Rightarrow\ I=\frac\pi4$$
+
+<span class="hl-orange">同理</span> $\int_0^{\pi/2}\frac{\cos\theta}{\sin\theta+\cos\theta}d\theta=\frac\pi4$，两者相加正是 $\int_0^{\pi/2}1\,d\theta=\frac\pi2$，自洽。更一般地，$\int_0^{\pi/2}\frac{f(\sin\theta)}{f(\sin\theta)+f(\cos\theta)}d\theta=\frac\pi4$ 对任何使分母非零的 $f$ 都成立——同一个证明一字不改。极坐标二重积分中 $\theta\in[0,\frac\pi2]$、被积函数含 $\frac{\sin\theta}{\sin\theta+\cos\theta}$ 一类结构时，$\theta$ 积分直接套此结论。
+
+> **【理解】** 三条线索在这里汇合：① 一维反射 $x\to a+b-x$ 是本节的母技巧；② 它的二维版本就是 §5.3 的轮换对称性（$x\leftrightarrow y$ 互换，区域不变则积分不变，$f(x,y)+f(y,x)=a$ 时 $I=\frac a2S_D$——与经典例"相加除以 2"完全同构）；③ "造第二个 $I$ 的方程再解出"与 §3.1 循环型分部积分（$2I=\sec x\tan x+\int\sec x\,dx$）是同一个思想。见到"算不动的定积分"，先想：有没有一个对称操作，能造出另一个等于 $I$ 的式子？
 
 <div class="hl-green" markdown="1">
 
