@@ -1861,6 +1861,28 @@ $$m=\iint_D\sigma(x,y)\,d\sigma,\qquad \bar x=\frac{1}{m}\iint_D x\sigma\,d\sigm
 
 **转动惯量**：微元法 $I=\int r^2dm$，$r$ 是微元到转轴的距离。近年未单独考；若你的考纲列出，记住"$r^2dm$"这个微元即可，不必背具体图形的结果。
 
+**常用曲线的计算结果**（数二大纲要求弧长、旋转体体积及侧面积；相关真题：1995 数二摆线弧长、1996 数一心形线全长、2016 数二星形线体积与表面积、2018 数二摆线）：
+
+| 曲线 | 面积 | 弧长 | 旋转体体积 | 旋转曲面面积 |
+|---|---|---|---|---|
+| 心形线 $r=a(1+\cos\theta)$ | $\dfrac32\pi a^2$ | $8a$ | 绕极轴：$\dfrac83\pi a^3$ | 绕极轴：$\dfrac{64}{5}\pi a^2$ |
+| 摆线一拱 $x=a(t-\sin t),\ y=a(1-\cos t)$，$0\le t\le2\pi$ | $3\pi a^2$ | $8a$ | 绕 $x$ 轴：$5\pi^2a^3$；绕 $y$ 轴：$6\pi^3a^3$ | 绕 $x$ 轴：$\dfrac{64}{3}\pi a^2$ |
+| 星形线 $x=a\cos^3t,\ y=a\sin^3t$ | $\dfrac38\pi a^2$ | $6a$ | 绕 $x$ 轴：$\dfrac{32}{105}\pi a^3$ | 绕 $x$ 轴：$\dfrac{12}{5}\pi a^2$ |
+| 双纽线 $r^2=a^2\cos2\theta$（两叶） | $a^2$ | | | |
+
+所用公式即 §3.4.2、§3.4.4：面积 $S=\frac12\int r^2d\theta$ 或 $S=\int y\,dx$；弧长 $L=\int ds$；体积 $V=\pi\int y^2dx$ 或柱壳 $2\pi\int xy\,dx$；曲面面积 $S=2\pi\int y\,ds$。极坐标曲线绕极轴旋转时，体积仍用圆盘法，以 $x=r\cos\theta$、$y=r\sin\theta$ 代入 $V=\pi\int y^2dx$，$dx=(r'\cos\theta-r\sin\theta)d\theta$。
+
+计算中有两处常用处理：
+
+1. 半角公式去根号。摆线 $\sqrt{x'^2+y'^2}=\sqrt{2(1-\cos t)}=2\sin\dfrac t2$（$0\le t\le2\pi$）；心形线 $\sqrt{r^2+r'^2}=a\sqrt{(1+\cos\theta)^2+\sin^2\theta}=2a\cos\dfrac\theta2$（$0\le\theta\le\pi$）。开方结果带绝对值时，按积分区间确定符号。
+2. 正余弦幂的积分用华里士公式（§3.2）。例如星形线体积中出现 $\int_0^{\pi/2}\sin^7t\cos^2t\,dt$，把 $\cos^2t$ 写成 $1-\sin^2t$，令 $u=\sin t$ 后逐项积分。
+
+以心形线弧长为例：
+
+$$L=2\int_0^\pi\sqrt{r^2+r'^2}\,d\theta=2\int_0^\pi2a\cos\frac\theta2\,d\theta=8a\Big[\sin\frac\theta2\Big]_0^\pi=8a$$
+
+其余结果同法可得。表中数值用于检验，考场上曲线方程由题面给出，列式须按公式写出。
+
 ### 3.5 本章易错点
 
 1. 变限积分求导要求被积函数只含 $t$；含 $x$ 时先拆项、换元或按绝对值分区间化归。题设只给 $f$ 连续时，不能用含参积分求导公式；化归后出现 $\frac1x$，$x=0$ 处用导数定义（§3.2）；
