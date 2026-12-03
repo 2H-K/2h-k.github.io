@@ -1783,6 +1783,24 @@ $$\frac{dT}{dt}=-k(T-T_{\text{环境}})$$
 
 > **【例 · 无界区域面积与体积】** 曲线 $y=\frac{1}{x\sqrt{1+x^2}}$（$x\ge1$）与 $x$ 轴围成无界区域，求面积 $S$ 及绕 $x$ 轴旋转的体积 $V$。
 >
+> 先列式。区域 $D$ 可表示为
+>
+> $$D=\left\{(x,y)\ \middle|\ 1\le x<+\infty,\ 0\le y\le f(x)\right\},\qquad f(x)=\frac{1}{x\sqrt{1+x^2}}$$
+>
+> 其中 $x$ 的取值范围由条件 $x\ge1$ 确定，$y$ 的取值范围由下边界 $y=0$ 与上边界 $y=f(x)$ 确定。取 $x$ 为积分变量，变化区间为 $[1,+\infty)$，任一子区间 $[x,x+dx]$ 上对应的小块面积近似为 $f(x)\,dx$，故
+>
+> $$S=\int_1^{+\infty}f(x)\,dx=\int_1^{+\infty}\frac{dx}{x\sqrt{1+x^2}}$$
+>
+> 区域 $D$ 的下边界为 $x$ 轴，即旋转轴，截面为半径 $f(x)$ 的圆，面积为 $\pi f^2(x)$，故
+>
+> $$V=\pi\int_1^{+\infty}f^2(x)\,dx=\pi\int_1^{+\infty}\frac{dx}{x^2(1+x^2)}$$
+>
+> 题设只给出 $x\ge1$，$x$ 的变化区间上限即为 $+\infty$，这是无界区域的正常表述。上限为 $+\infty$ 的积分按定义
+>
+> $$\int_1^{+\infty}g(x)\,dx=\lim_{b\to+\infty}\int_1^b g(x)\,dx$$
+>
+> 极限存在时称反常积分收敛，所求面积、体积有确定数值；极限不存在时称发散。因此列式之后须先判别收敛性。
+>
 > 先判收敛：$x\to\infty$ 时 $y\sim x^{-2}$，面积收敛；$y^2\sim x^{-4}$，体积也收敛。
 >
 > 令 $x=\tan t$，$t\in[\frac\pi4,\frac\pi2)$：
@@ -1990,6 +2008,38 @@ $$\iint_D f(x,y)d\sigma=\iint_D f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta$$
 > $$\frac12\int_{\pi/4}^{3\pi/4}\sin^5\theta\,d\theta=-\frac12\int_{\sqrt2/2}^{-\sqrt2/2}(1-t^2)^2dt=\int_0^{\sqrt2/2}(1-2t^2+t^4)dt=\frac{\sqrt2}{2}-\frac{\sqrt2}{6}+\frac{\sqrt2}{40}=\frac{43\sqrt2}{120}$$
 >
 > <span class="hl-orange">此题的顺序是关键</span>：先用对称性删去奇函数项，再化极坐标；若先极坐标化，就要分别处理 $\cos\theta$ 与 $\sin\theta$ 两部分，计算量翻倍。形如 $(x^2+y^2)^m\le y^n$ 的边界，极坐标化后成为 $r\le f(\theta)$，区域反而简单——直角坐标下"画不出"不等于极坐标下复杂。
+
+> **【例 · 过原点的直线定 $\theta$，不过原点的曲线定 $r$】** 设 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$、$x^2+y^2-xy=2$ 与直线 $y=\sqrt3x$、$y=0$ 围成，计算 $\displaystyle I=\iint_D\frac{1}{3x^2+y^2}\,dxdy$。（2023 数二 20）
+>
+> 四条边界中，$y=0$ 与 $y=\sqrt3x$ 是过原点的直线，它们决定 $\theta$ 的范围；两条曲线不过原点（代入 $(0,0)$ 得 $0\ne1,2$），决定 $r$ 的上下限。
+>
+> 直线 $y=\sqrt3x$ 在第一象限内 $x>0$，两边除以 $x$ 得 $\tan\theta=\sqrt3$，即 $\theta=\dfrac\pi3$；$y=0$ 对应 $\theta=0$。故 $0\le\theta\le\dfrac\pi3$。
+>
+> 代入 $x=r\cos\theta,\ y=r\sin\theta$：
+>
+> $$x^2+y^2-xy=r^2(1-\sin\theta\cos\theta)$$
+>
+> 于是固定 $\theta$ 时，射线从内曲线进入、外曲线穿出：
+>
+> $$r_1(\theta)=\frac{1}{\sqrt{1-\sin\theta\cos\theta}},\qquad r_2(\theta)=\frac{\sqrt2}{\sqrt{1-\sin\theta\cos\theta}},\qquad \frac{r_2}{r_1}=\sqrt2$$
+>
+> 被积函数与面积元：
+>
+> $$\frac{1}{3x^2+y^2}=\frac{1}{r^2(3\cos^2\theta+\sin^2\theta)},\qquad dxdy=r\,dr\,d\theta$$
+>
+> 故
+>
+> $$I=\int_0^{\pi/3}\frac{d\theta}{3\cos^2\theta+\sin^2\theta}\int_{r_1}^{r_2}\frac{dr}{r}=\frac12\ln\frac{r_2}{r_1}\int_0^{\pi/3}\frac{d\theta}{3\cos^2\theta+\sin^2\theta}=\frac{\ln2}{2}\int_0^{\pi/3}\frac{d\theta}{3\cos^2\theta+\sin^2\theta}$$
+>
+> 内层积分的结果 $\ln\sqrt2$ 与 $\theta$ 无关，原因是两条曲线与被积函数都是 $x,\ y$ 的齐次式，极坐标后 $r$ 的因子整体分离。外层积分分子分母同除 $\cos^2\theta$，令 $t=\tan\theta$，$\theta:0\to\dfrac\pi3$ 对应 $t:0\to\sqrt3$，$\dfrac{d\theta}{\cos^2\theta}=dt$：
+>
+> $$\int_0^{\pi/3}\frac{d\theta}{3\cos^2\theta+\sin^2\theta}=\int_0^{\sqrt3}\frac{dt}{3+t^2}=\frac{1}{\sqrt3}\arctan\frac{t}{\sqrt3}\Bigg|_0^{\sqrt3}=\frac{\pi}{4\sqrt3}$$
+>
+> 故
+>
+> $$I=\frac{\ln2}{2}\cdot\frac{\pi}{4\sqrt3}=\frac{\pi\ln2}{8\sqrt3}$$
+>
+> <span class="hl-orange">边界过不过原点，决定它用于定 $\theta$ 还是定 $r$</span>：过原点的直线给出 $\theta$ 的端点，不过原点的曲线给出 $r(\theta)$ 的上下限。形如 $x^2+y^2-xy=c$ 的齐次曲线与齐次被积函数，极坐标后 $r$ 与 $\theta$ 总是分离的，内层 $\int\frac{dr}{r}$ 的结果为常数，可直接提出。
 
 **积分区域由参数方程给出**：
 
