@@ -989,7 +989,7 @@ $$f(x)<f(m)+f'(m)(x-m)\ \Longrightarrow\ \int_a^b f(x)\,dx<f(m)(b-a),$$
 
 ### 2.5 导数应用
 
-**单调性**：$f'(x)>0$（$<0$）则 $f$ 单调增加（减少）。<span class="hl-orange">减弱版</span>：$f'\ge0$（$\le0$）且 $f'=0$ 只在有限个点成立，仍得**严格**单增（减），$x^3$ 即此型；<span class="hl-orange">反方向</span>只能得 $f'(x_0)\ge0$，推不出 $f'(x_0)>0$（A 型命题）。上述判据中 $f'\ge0$ 须在区间上处处成立；只知 $f'(x_0)$ 的符号，得到的是曲线在该点穿过水平线的方向，不足以断定该点邻域内单调。
+**单调性**：$f'(x)>0$（$<0$）则 $f$ 单调增加（减少）。<span class="hl-orange">减弱版</span>：$f'\ge0$（$\le0$）且 $f'=0$ 只在有限个点成立，仍得**严格**单增（减），$x^3$ 即此型；<span class="hl-orange">反方向：单调增加</span>只能得 $f'(x_0)\ge0$，推不出 $f'(x_0)>0$（A 型命题）。上述判据中 $f'\ge0$ 须在区间上处处成立；只知 $f'(x_0)$ 的符号，得到的是曲线在该点穿过水平线的方向，不足以断定该点邻域内单调。
 
 **极值判别（"1+3"）**：
 
@@ -2503,6 +2503,7 @@ $$(D^2+pD+q)y=f(x)\quad\Rightarrow\quad y^*=\frac{1}{D^2+pD+q}f(x)=F(D)^{-1}f(x)
 | 导数 | $\frac{f(x)}{g(x)}\to0$ 且 $g$ 低阶 $\Rightarrow$ 可导 | $\lvert x\rvert^{2/3}$ 配 $g=x^{1/3}$；同一条件下 $\lvert x\rvert^{4/3}$ 却可导 | §2.1.3 |
 | 导数 | $\lvert f\rvert$ 可导 $\Rightarrow f$ 可导 | 去掉连续性：$f=1\ (x\ge0)$、$-1\ (x<0)$，$\lvert f\rvert\equiv1$ 处处可导 | §2.1.2 |
 | 导数 | $f$ 可导 $\Rightarrow f'$ 连续 | $x^\alpha\cos\frac1{x^\beta}$，$\alpha-\beta\le1$ 时 $f'$ 在 $0$ 振荡 | §2.1.2 |
+| 导数 | 单点 $f'(x_0)>0$ $\Rightarrow$ $f$ 在 $x_0$ 某邻域内单调增 | $f=x+x^2\sin\frac1{x^2}$：$f'(0)=1>0$，但 $f'$ 在 $0$ 的任何邻域内都取负值，故邻域内不单调。单点导数正只说明"右边每点都高于 $f(x_0)$、左边每点都低于 $f(x_0)$"，管不了邻域里任取两点谁大谁小 | §2.1 |
 | 导数 | 分段点两侧二阶导都是有限数 $\Rightarrow f''$ 存在 | 2023 数二 #5：左右二阶导为 $\frac29$ 与 $-2$ | §2.3 |
 | 导数 | 两曲线斜率相等 $\Rightarrow$ 相切 | $y=x$ 与 $y=x+1$（平行不相交） | §2.1 |
 | 导数 | 含 $\lvert x\rvert$ 的函数在 $0$ 处都不可导 | $\lvert x\rvert\sin\lvert x\rvert$、$\cos\lvert x\rvert$ 可导，只有 $\cos\sqrt{\lvert x\rvert}$ 不可导 | §2.1.2 |
