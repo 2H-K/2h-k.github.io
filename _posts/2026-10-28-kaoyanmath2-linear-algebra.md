@@ -253,7 +253,7 @@ $$c_{ij}=\sum_{k=1}^s a_{ik}b_{kj}$$
 
 - $A^2=A$（幂等）：特征值只可能为 $0,1$，且 $A$ 可对角化；$\operatorname{tr}(A)=r(A)$；
 - $A^2=E$（对合）：特征值只可能为 $1,-1$，且 $A$ 可对角化；
-- $A^k=O$（$k\ge1$，幂零）：特征值全为 $0$，故 $\operatorname{tr}(A)=|A|=0$；但不一定 $A=O$（反例见 §2.7）。
+- $A^k=O$（$k\ge1$，幂零）：特征值全为 $0$，故 $\operatorname{tr}(A)=|A|=0$；但不一定 $A=O$（反例见第八章）。
 
 **方阵的行列式**：$\lvert AB\rvert =\lvert A\rvert \lvert B\rvert =\lvert BA\rvert $。
 
@@ -399,7 +399,7 @@ $$\begin{pmatrix}A&B\\C&D\end{pmatrix}^T=\begin{pmatrix}A^T&C^T\\B^T&D^T\end{pma
 3. 求逆只能用初等行变换（不能行列混用）；
 4. 抽象矩阵求逆优先用定义 $AB=E$ 或因式分解；
 5. 秩的不等式中 <span class="hl-red">$AB=O\Rightarrow r(A)+r(B)\le n$</span> 是高频考点，$n$ 是 $B$ 的行数（也是 $A$ 的列数）；
-6. 三组"推不出"必须记牢：<span class="hl-red">$A^2=0\not\Rightarrow A=0$</span>（$$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$$）；<span class="hl-red">$A^2=B^2\not\Rightarrow A=B$</span>（$$A=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$$、$B=-A$，两者平方都是 $E$）；<span class="hl-red">$\lvert A\rvert=\lvert B\rvert\not\Rightarrow A\sim B$</span>。
+6. 三组"推不出"必须记牢：<span class="hl-red">$A^2=0\not\Rightarrow A=0$</span>、<span class="hl-red">$A^2=B^2\not\Rightarrow A=B$</span>、<span class="hl-red">$\lvert A\rvert=\lvert B\rvert\not\Rightarrow A\sim B$</span>（矩阵见第八章）。
 
 ---
 
@@ -463,7 +463,7 @@ $$\alpha\cong\beta\iff r(\alpha)=r(\beta)=r(\alpha,\beta)$$
 3. 当 $A=(\alpha_1,\dots,\alpha_n)$、$B=(\beta_1,\dots,\beta_n)$ 都是 $n$ 阶可逆矩阵时：<span class="hl-green">$A,B$ 的列向量组等价 $\iff$ 存在可逆矩阵 $P$ 使 $B=PA\iff A,B$ 矩阵等价</span>（左乘关系，见 §2.3）。
 
 > **【理解】** "向量组等价"是**双向**的（互相可表示），"矩阵等价"只是"秩相等"，单向可达：向量组等价 $\Rightarrow$ 矩阵等价，反之不行。
-> <span class="hl-orange">别把"左乘"当"相似"</span>：$B=PA$ 是**矩阵等价**（只保秩），$A\sim B$ 是**相似**（§5.3，保特征值），二者不是一回事。反例 $A=E$，$$B=\begin{pmatrix}1&1\\0&1\end{pmatrix}$$：取 $P=B$ 即 $B=PA$，但 $E$ 与 $B$ 不相似（$B$ 不可对角化）。
+> <span class="hl-orange">别把"左乘"当"相似"</span>：$B=PA$ 是**矩阵等价**（只保秩），$A\sim B$ 是**相似**（§5.3，保特征值），二者不是一回事（反例见第八章）。
 > 三种关系一句话：<span class="hl-orange">等价保秩，相似保特征值（行列式、迹），合同保正负惯性指数</span>（合同见 §6.4）。
 
 ### 3.5 向量空间（数二了解）
@@ -721,7 +721,7 @@ $$|f(A)|=\prod_{i=1}^n f(\lambda_i)$$
 2. $A$、$B$ 是同一线性变换在两组基下的矩阵；
 3. <span class="hl-orange">双方均可对角化时</span>：特征值相同（含重数），即 $|\lambda E-A|=|\lambda E-B|$；实对称矩阵必可对角化，故只需特征值相同。
 
-> **【理解】** $|A|=|B|$、$\operatorname{tr}(A)=\operatorname{tr}(B)$、$r(A)=r(B)$、特征多项式相同、特征值相同，都只是<span class="hl-red">必要非充分</span>。反例：$E$ 与 $$\begin{pmatrix}1&1\\0&1\end{pmatrix}$$ 特征值全为 $1$，前者可对角化、后者不可，故不相似。
+> **【理解】** $|A|=|B|$、$\operatorname{tr}(A)=\operatorname{tr}(B)$、$r(A)=r(B)$、特征多项式相同、特征值相同，都只是<span class="hl-red">必要非充分</span>（反例见第八章）。
 
 **性质**：
 
@@ -795,7 +795,7 @@ $$\beta_3=\alpha_3-\frac{(\alpha_3,\beta_1)}{(\beta_1,\beta_1)}\beta_1-\frac{(\a
 ### 5.6 本章易错点
 
 1. 特征向量必须是非零向量；
-2. 相似矩阵特征值相同，但特征向量要经过 <span class="hl-red">$P^{-1}$ 变换</span>；两方阵相似的充要<span class="hl-red">不是</span>特征值相同，只有双方都可对角化（含实对称）时才是；含参求值时 $\lvert A\rvert=\lvert B\rvert$ 与 $\operatorname{tr}(A)=\operatorname{tr}(B)$ 只给候选，<span class="hl-red">必须回代</span>（完整流程见第七章原型 4）；
+2. 相似矩阵特征值相同，但特征向量要经过 <span class="hl-red">$P^{-1}$ 变换</span>；含参求值时 $\lvert A\rvert=\lvert B\rvert$ 与 $\operatorname{tr}(A)=\operatorname{tr}(B)$ 只给候选，<span class="hl-red">必须回代</span>（见第七章原型 4）；
 3. 可对角化判定要看每个特征值的线性无关特征向量个数是否等于重数；
 4. 实对称矩阵不同特征值特征向量"正交"，普通矩阵只是<span class="hl-orange">"无关"</span>；
 5. 正交化只需对重根特征向量进行，单根特征向量只需单位化。
@@ -1394,6 +1394,36 @@ $AX=B$ 比 $r(A\mid B)$，$P$ 可逆另验 $\lvert P\rvert\ne0$；$A^2=A$、$A^T
 
 ---
 
+## 第八章 命题否定与反例
+
+选择题里"下列命题正确的是"和"……是……的什么条件"两类，答案常常靠<span class="hl-orange">一个具体矩阵</span>排除三项。这一节把 2008—2026 真题用过、以及同一命题的最小反例集中成表。
+
+矩阵一律取最小的（多为 $2$ 阶），<span class="hl-green">先记矩阵，再记它否定了什么</span>。正文相应位置只留结论，推导都回链到此处。
+
+| 范围 | 被否定的命题 | 反例 | 真题 / 出处 |
+|---|---|---|---|
+| 矩阵运算 | $A^k=O\Rightarrow A=O$ | $\begin{pmatrix}0&1\\0&0\end{pmatrix}$：$A^2=O$ 而 $A\ne O$，特征值全 $0$、$\operatorname{tr}(A)=\lvert A\rvert=0$ | 2008 数二 7 |
+| 矩阵运算 | $AB=O\Rightarrow A=O$ 或 $B=O$ | $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ 与 $\begin{pmatrix}0&0\\1&0\end{pmatrix}$，乘积为 $O$，两个因子都非零 | 2020 数二 7 |
+| 矩阵运算 | $r(AB)=r(BA)$ | 同一对因子：$AB=\begin{pmatrix}0&1\\0&0\end{pmatrix}$（$r=1$），$BA=O$（$r=0$） | 2025 数二 10 |
+| 向量 | 秩相等 $\Rightarrow$ 向量组等价 | $\{(1,0)^T\}$ 与 $\{(0,1)^T\}$，秩都是 $1$，互不能表示 | 2022 数二 10 |
+| 矩阵等价 | 左乘 $B=PA$ $\Rightarrow$ $A\sim B$ | $A=E$，$B$ 取不可对角化的上三角阵，令 $P=B$ 即 $B=PA$，但两者不相似 | §3.4 |
+| 相似 | 特征值相同 $\Rightarrow$ 相似 | $E$ 与 $\begin{pmatrix}1&1\\0&1\end{pmatrix}$，特征值都是 $1$，后者不可对角化 | 2017 数二 8 |
+| 相似 | $A\sim B\Rightarrow A$ 与 $B$ 合同 | 非对称阵：$P^TAP$ 与 $A$ 同对称性，永远成不了对角阵，如 $A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$ | 2022 数二 8 |
+| 对角化 | 可对角化 $\Rightarrow$ 特征值互异 | $A=B=E$：可对角化，但只有一个特征值 | 2024 数二 10 |
+| 合同 | 合同 $\Rightarrow$ 相似 | $\operatorname{diag}(1,4)$ 与 $\operatorname{diag}(1,1)$：$P=\operatorname{diag}(1,1/2)$ 就有 $P^TAP=B$，特征值却不同 | 2015 数二 8 |
+| 伴随 | $\lvert A\rvert=0\Rightarrow A^*=O$ | $A=\operatorname{diag}(1,1,0)$：$A^*=\operatorname{diag}(0,0,1)\ne O$，$r(A^*)=1$ | 2011 数二 8、2020 数二 7 |
+| 同解 | $AA^Tx=0$ 与 $Ax=0$ 同解 | $A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$：前者给 $x_1=0$，后者给 $x_1=-x_2$ | §4.5 |
+
+**按题型取用**：
+
+- 见"下列命题正确的是 / 错误的是"：先扫选项里出现的关系（相似、合同、等价、同解），找到同型的一行，直接代矩阵验，别从头推；
+- 见"……是……的什么条件"：正例反例各写一个，反例优先取表里现成的（2024 数二 10 就是 $A=B=E$ 一句排掉"必要"方向）；
+- 表里没有的命题：先看两边是否同阶同型，再用<span class="hl-orange">秩、特征值、对称性</span>三把尺子试哪一把能分开，分不开才是真命题。
+
+一条表外的概念，2026 数二 10 考的就是它：<span class="hl-red">幂零矩阵只有零特征值，但零特征值的几何重数可以不等于 $1$</span>。$3$ 阶幂零矩阵若秩为 $1$，零特征值的几何重数是 $2$，所以"只有一个线性无关的特征向量"是错的。表里第 1 行的矩阵秩为 $1$ 时同理（$2$ 阶时几何重数只能取 $1$，别拿它套 $3$ 阶）。
+
+---
+
 ## 附录：线代思维定势速查
 
 **"看到……就想到……"**：
@@ -1411,7 +1441,7 @@ $AX=B$ 比 $r(A\mid B)$，$P$ 可逆另验 $\lvert P\rvert\ne0$；$A^2=A$、$A^T
 11. 看到二次型：先写对称矩阵；标准形平方项个数 $=r(A)=$ 非零特征值个数，$r<n$ 则 $\lvert A\rvert=0$；正交变换看特征值，合同看正负惯性指数，正定看顺序主子式；
 12. 看到**正 / 负惯性指数 $p,q$**：$r=p+q$；$p,q,n-p-q$ 就是正、负、零特征值的个数；$r<n$ 则 $\lvert A\rvert=0$，满秩时 $\operatorname{sgn}\lvert A\rvert=(-1)^q$；$p=n$ 正定、$q=0$ 半正定；$r<n$ 则 $Ax=0$ 有非零解（§6.2.1）；
 13. 看到实对称矩阵 / 二次型被问秩、行列式、特征值符号、可逆性：**先配方法数 $(p,q)$**，别急着求特征值；给矩阵时也要主动想到惯性指数（2020 数二 22）；
-14. 看到伴随 $A^*$：先判 $r(A)$，$n$、$n-1$、$\le n-2$ 对应 $r(A^*)=n,1,0$；特征值 $\frac{\lvert A\rvert}{\lambda}$（$A$ 可逆）；
+14. 看到伴随 $A^*$：先判 $r(A)$（三档见下方秩的核心公式），$A^*=(\det A)A^{-1}$，特征值 $\frac{\lvert A\rvert}{\lambda}$（$A$ 可逆）；
 15. 看到 $f(A)=O$：特征值都满足 $f(\lambda)=0$；
 16. 看到 $AB$、$BA$：非零特征值相同；
 17. 看到爪形（主对角与一边行、一边列非零）：三角化；看到三对角 / $D_n$：按首行展开写递推。
