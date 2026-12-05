@@ -228,29 +228,37 @@
       return viewportHeight() * MOBILE_LOOKAHEAD;
     }
 
-    function eligible(chunk) {
-      var vh = viewportHeight();
-      var first = chunk[0].getBoundingClientRect();
-      var last = chunk[chunk.length - 1].getBoundingClientRect();
-      return first.top <= ahead() && last.bottom >= -vh * MOBILE_LOOKBEHIND;
+    // 块位置一律换成文档坐标，跳转/甩动后也能立即定位
+    function docTop(chunk) {
+      return chunk[0].getBoundingClientRect().top + window.scrollY;
+    }
+
+    // pending 按 DOM 顺序，二分找第一个"文档位置 >= y"的块
+    function firstAtOrAfter(y) {
+      var lo = 0;
+      var hi = pending.length - 1;
+      var ans = -1;
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1;
+        if (docTop(pending[mid]) >= y) {
+          ans = mid;
+          hi = mid - 1;
+        } else {
+          lo = mid + 1;
+        }
+      }
+      return ans;
     }
 
     function pump() {
       if (busy || !pending.length) return;
-      var head = pending[0];
-      // 队首还在窗口下方，等着就行（后面的只会更远）
-      if (head[0].getBoundingClientRect().top > ahead()) return;
 
-      var idx = 0;
-      // 队首已经滚出上方：向后找第一个落在窗口里的块，顺带处理甩动跳过的块
-      if (!eligible(head)) {
-        idx = -1;
-        var max = Math.min(pending.length, 12);
-        for (var i = 1; i < max; i++) {
-          if (eligible(pending[i])) { idx = i; break; }
-        }
-        if (idx < 0) return;
-      }
+      var y = window.scrollY;
+      // 从"窗口上沿往回 1 屏"开始找：跳转后队列里前面的块都被跳过了，
+      // 不能只看队首，否则会一直卡住不往下走
+      var idx = firstAtOrAfter(y - viewportHeight() * MOBILE_LOOKBEHIND);
+      if (idx < 0) return;
+      if (docTop(pending[idx]) > y + ahead()) return; // 下一个还没进窗口
 
       busy = true;
       var chunk = pending.splice(idx, 1)[0];
