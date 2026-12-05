@@ -12,19 +12,44 @@
  *      再打上 .math-cv（content-visibility: auto）。这样屏幕外内容不再
  *      参与布局/绘制，同时因为预留高度就是实测高度，不会出现滚动条跳动。
  *
+ * 移动端（窄屏 / saveData / 2G）另走一套调度，桌面逻辑不变：
+ *   - 块更小（4 个含公式元素），单次长任务更短，滚动时不容易掉帧；
+ *   - 只预排视口下方 2.2 屏、上方 1 屏以内的块，更远的不动，滚到才排；
+ *   - 没有“12s 后整篇排完”的兜底（那正是手机上打开十几秒后突然卡一下的原因），
+ *     停手后每次只补一块，永远不铺满队列；
+ *   - 打印、点目录跳锚点时临时放宽窗口（2.5s），保证跳过去看到的是公式而不是源码。
+ *
  * 与 `assets/js/data/mathjax.js` 里的 `startup.typeset: false` 配套使用。
- * 兜底逻辑在 `_includes/js-selector.html`。
+ * 兜底逻辑在 `_includes/js-selector.html`（它靠 window.__mathMobileGated
+ * 判断是否跳过整篇兜底）。
  */
 (function () {
   'use strict';
 
   window.__mathProgressiveActive = true;
 
-  var CHUNK_SIZE = 8;
+  // 移动端判据：窄屏，或浏览器报告省流 / 2G
+  var isMobile = (function () {
+    try {
+      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return true;
+      return !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
+    } catch (e) {
+      return false;
+    }
+  })();
+  window.__mathMobileGated = isMobile;
+
+  var CHUNK_SIZE = isMobile ? 4 : 8;
   var VIEWPORT_MARGIN = 1.25;
   var VISIBLE_MARGIN = 1.3;
   var FALLBACK_DELAY = 12000;
   var MAX_READY_TRIES = 1200; // 50ms * 1200 = 60s
+
+  // 移动端窗口：下方 2.2 屏、上方 1 屏；跳锚点时按落点直接取块
+  var MOBILE_LOOKAHEAD = 2.2;
+  var MOBILE_LOOKBEHIND = 1.0;
+  var MOBILE_GAP = 90;
 
   // 适合做 content-visibility 的顶层元素（体积大、自包含）
   var CV_SELECTOR = [
@@ -150,16 +175,15 @@
     }
   }
 
-  function start() {
-    // 首屏附近立即排版
-    var limit = viewportHeight() * VIEWPORT_MARGIN;
-    while (pending.length) {
-      var chunk = pending[0];
-      if (chunk[0].getBoundingClientRect().top > limit) break;
-      pending.shift();
-      typeset(chunk);
-    }
+  // 把剩余全部块按顺序排掉（只有打印/兜底才用）
+  function typesetAll() {
+    if (!pending.length) return;
+    var rest = pending.splice(0);
+    for (var i = 0; i < rest.length; i++) typeset(rest[i]);
+  }
 
+  // —— 桌面：首屏立即排，其余走空闲队列 ——
+  function startDesktop() {
     // 其余块在空闲时逐块排版：等上一块真正排完再排下一块，
     // 避免空闲回调把整条队列一次性堆满、退化成连续长任务。
     var ric = window.requestIdleCallback || function (cb) {
@@ -194,6 +218,101 @@
       var rest = pending.splice(0);
       for (var i = 0; i < rest.length; i++) typeset(rest[i]);
     }, FALLBACK_DELAY);
+  }
+
+  // —— 移动端：视口门控，只排窗口内的块 ——
+  function startMobile() {
+    var busy = false;
+
+    function ahead() {
+      return viewportHeight() * MOBILE_LOOKAHEAD;
+    }
+
+    function eligible(chunk) {
+      var vh = viewportHeight();
+      var first = chunk[0].getBoundingClientRect();
+      var last = chunk[chunk.length - 1].getBoundingClientRect();
+      return first.top <= ahead() && last.bottom >= -vh * MOBILE_LOOKBEHIND;
+    }
+
+    function pump() {
+      if (busy || !pending.length) return;
+      var head = pending[0];
+      // 队首还在窗口下方，等着就行（后面的只会更远）
+      if (head[0].getBoundingClientRect().top > ahead()) return;
+
+      var idx = 0;
+      // 队首已经滚出上方：向后找第一个落在窗口里的块，顺带处理甩动跳过的块
+      if (!eligible(head)) {
+        idx = -1;
+        var max = Math.min(pending.length, 12);
+        for (var i = 1; i < max; i++) {
+          if (eligible(pending[i])) { idx = i; break; }
+        }
+        if (idx < 0) return;
+      }
+
+      busy = true;
+      var chunk = pending.splice(idx, 1)[0];
+      typeset(chunk).then(function () {
+        busy = false;
+        window.setTimeout(pump, MOBILE_GAP);
+      });
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        pump();
+      });
+    }, { passive: true });
+
+    // 停手后仍在窗口内继续补；窗口内没有可排的，退到 1.2s 一轮，开销可忽略
+    (function tick() {
+      pump();
+      window.setTimeout(tick, pending.length ? 400 : 1200);
+    })();
+
+    // 打印要看到全部公式
+    window.addEventListener('beforeprint', typesetAll);
+
+    // 点目录跳锚点：直接排落点附近的 6 块，不管落点在多远
+    window.addEventListener('hashchange', function () {
+      window.setTimeout(function () {
+        var id = decodeURIComponent((window.location.hash || '').slice(1));
+        var target = id ? document.getElementById(id) : null;
+        var idx = 0;
+        if (target) {
+          var tTop = target.getBoundingClientRect().top - viewportHeight();
+          for (var i = 0; i < pending.length; i++) {
+            if (pending[i][0].getBoundingClientRect().top >= tTop) { idx = i; break; }
+          }
+        }
+        var burst = pending.splice(idx, 6);
+        for (var j = 0; j < burst.length; j++) typeset(burst[j]);
+        window.setTimeout(pump, 200);
+      }, 80);
+    });
+  }
+
+  function start() {
+    // 首屏附近立即排版（移动端只排 1 屏，剩下的交给门控）
+    var limit = viewportHeight() * (isMobile ? 1 : VIEWPORT_MARGIN);
+    while (pending.length) {
+      var chunk = pending[0];
+      if (chunk[0].getBoundingClientRect().top > limit) break;
+      pending.shift();
+      typeset(chunk);
+    }
+
+    if (isMobile) {
+      startMobile();
+    } else {
+      startDesktop();
+    }
   }
 
   var readyTries = 0;
