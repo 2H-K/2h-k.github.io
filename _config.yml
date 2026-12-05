@@ -177,6 +177,13 @@ future: true
 # kramdown's math_engine is left at its default on purpose: kramdown's mathjax
 # engine emits `\[..\]` / `\(..\)`, which MathJax 3/4 process natively, and the
 # `$..$` inline form passes through as plain text for MathJax's inlineMath.
+#
+# Long-post rendering: this site overrides two theme files to avoid one giant
+# MathJax typeset task on the two 数二 posts (thousands of formulas):
+#   - `assets/js/data/mathjax.js` sets `startup.typeset: false`
+#   - `_includes/js-selector.html` loads `assets/js/math-progressive.js`,
+#     which typesets in chunks near the viewport and during idle time.
+# Keep those three files in sync if the theme is upgraded.
 
 # ------------ The following options are not recommended to be modified ------------------
 

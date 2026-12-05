@@ -248,3 +248,11 @@
 :root[data-bs-theme="dark"] .mermaid-diagram .mermaid-dark {
   display: block;
 }
+
+/* ===== 长文性能：MathJax 渐进排版后的屏幕外内容延迟渲染 =====
+ * .math-cv 由 assets/js/math-progressive.js 在对应块排版完成后添加，
+ * 并同时写入实测的 contain-intrinsic-height，因此不会造成滚动条跳动。
+ */
+.content > .math-cv {
+  content-visibility: auto;
+}

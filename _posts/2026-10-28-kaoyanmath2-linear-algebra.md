@@ -249,12 +249,19 @@ $$c_{ij}=\sum_{k=1}^s a_{ik}b_{kj}$$
 
 **方阵的幂**：$A^k=A\cdots A$（$k$ 个），$A^kA^l=A^{k+l},\ (A^k)^l=A^{kl}$。
 
+**常见矩阵恒等式的谱结论**（$A$ 为实方阵）：
+
+- $A^2=A$（幂等）：特征值只可能为 $0,1$，且 $A$ 可对角化；$\operatorname{tr}(A)=r(A)$；
+- $A^2=E$（对合）：特征值只可能为 $1,-1$，且 $A$ 可对角化；
+- $A^k=O$（$k\ge1$，幂零）：特征值全为 $0$，故 $\operatorname{tr}(A)=|A|=0$；但不一定 $A=O$（反例见 §2.7）。
+
 **方阵的行列式**：$\lvert AB\rvert =\lvert A\rvert \lvert B\rvert =\lvert BA\rvert $。
 
 **矩阵的迹**：$\operatorname{tr}(A)=\sum_{i=1}^{n}a_{ii}$（方阵对角线元素之和）。
 
 - $\operatorname{tr}(kA)=k\operatorname{tr}(A)$，$\operatorname{tr}(A+B)=\operatorname{tr}(A)+\operatorname{tr}(B)$；
 - $\operatorname{tr}(AB)=\operatorname{tr}(BA)$（<span class="hl-orange">$A,B$ 同阶方阵</span>）；
+- $\operatorname{tr}(ABC)=\operatorname{tr}(BCA)=\operatorname{tr}(CAB)$；这是循环换位，<span class="hl-red">一般不能任意交换因子</span>；
 - <span class="hl-red">一般 $\operatorname{tr}(AB)\ne\operatorname{tr}(A)\operatorname{tr}(B)$</span>（例 $$A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$$，$$B=\begin{pmatrix}1&2\\3&4\end{pmatrix}$$：$\operatorname{tr}(AB)=17$，$\operatorname{tr}(A)\operatorname{tr}(B)=25$）；
 - $\operatorname{tr}(A^T)=\operatorname{tr}(A)$。
 
@@ -1124,6 +1131,8 @@ $$\Delta_1<0,\ \Delta_2>0,\ \Delta_3<0,\ \cdots,\ (-1)^k\Delta_k>0$$
 即奇数阶顺序主子式为负、偶数阶为正。
 
 **半正定**：对任意 $x\ne0$，$x^TAx\ge0$。等价于特征值全 $\ge0$。若进一步存在 $x\ne0$ 使 $x^TAx=0$（此时 $\lvert A\rvert=0$、$A$ 不可逆），称为非严格半正定。<span class="hl-red">各阶顺序主子式全 $\ge0$ 只是半正定的必要条件，不能作为充分判定</span>。
+
+实对称矩阵半正定 $\iff$ **所有主子式**（行、列指标集相同）均 $\ge0$；注意这比只检查顺序主子式更强。正定则可用 Sylvester 判据：各阶顺序主子式全 $>0$。
 
 ### 6.5.1 含参正定与半正定（范围题）
 
