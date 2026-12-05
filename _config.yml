@@ -180,7 +180,9 @@ future: true
 #
 # Long-post rendering: this site overrides two theme files to avoid one giant
 # MathJax typeset task on the two 数二 posts (thousands of formulas):
-#   - `assets/js/data/mathjax.js` sets `startup.typeset: false`
+#   - `assets/js/data/mathjax.js` sets `startup.typeset: false` and disables
+#     MathJax's speech/braille/enrichment (otherwise the v4.1.3 speech worker
+#     can leave `typesetPromise` pending forever; see MathJax issue #3620)
 #   - `_includes/js-selector.html` loads `assets/js/math-progressive.js`,
 #     which typesets in chunks near the viewport and during idle time.
 # Keep those three files in sync if the theme is upgraded.

@@ -5,7 +5,7 @@
  * 转成 CHTML，主线程会被一个很长的任务占住，首屏滚动/交互都卡。
  *
  * 做法：
- *   1. 把正文顶层元素按出现顺序切成若干块（每块最多 CHUNK_SIZE 个）；
+ *   1. 把正文按 DOM 顺序切成连续块（每块最多 CHUNK_SIZE 个含公式的元素）；
  *   2. 只对首屏附近（约 1.25 屏）的块立即排版，其余用 requestIdleCallback
  *      在空闲时逐块排版；用户滚动时优先补当前视口内的块；
  *   3. 每块排版完成后，测量其真实高度并写入 contain-intrinsic-height，
@@ -24,33 +24,72 @@
   var VIEWPORT_MARGIN = 1.25;
   var VISIBLE_MARGIN = 1.3;
   var FALLBACK_DELAY = 12000;
+  var MAX_READY_TRIES = 1200; // 50ms * 1200 = 60s
 
   // 适合做 content-visibility 的顶层元素（体积大、自包含）
   var CV_SELECTOR = [
     'p', 'ul', 'ol', 'blockquote', 'h2', 'h3', 'h4',
-    'pre', '.table-wrapper', '.mermaid-diagram', 'div[class^="language-"]'
+    'pre', '.table-wrapper', '.math-text-block', '.mermaid-diagram',
+    'div[class^="language-"]'
   ].join(',');
 
   var content = document.querySelector('.content');
   if (!content) return;
 
-  var children = Array.prototype.slice.call(content.children);
-  var mathEls = children.filter(function (el) {
-    var text = el.textContent || '';
+  function textHasMath(text) {
     return text.indexOf('$') !== -1 ||
       text.indexOf('\\(') !== -1 ||
       text.indexOf('\\[') !== -1;
-  });
-
-  if (!mathEls.length) return;
-
-  var chunks = [];
-  for (var i = 0; i < mathEls.length; i += CHUNK_SIZE) {
-    chunks.push(mathEls.slice(i, i + CHUNK_SIZE));
   }
 
+  // kramdown 会把独占一行的行间公式输出成 `.content` 下的裸文本节点
+  // （例如 `\[...\]`），它们不属于任何元素，按元素分块会漏掉。
+  // 这里先把这类文本节点包成块，既方便分块排版，也能套 content-visibility。
+  var children = [];
+  var node = content.firstChild;
+  while (node) {
+    var next = node.nextSibling;
+    if (node.nodeType === 3) { // TEXT_NODE
+      if (textHasMath(node.nodeValue || '')) {
+        var wrapper = document.createElement('div');
+        wrapper.className = 'math-text-block';
+        content.insertBefore(wrapper, node);
+        wrapper.appendChild(node);
+        children.push(wrapper);
+      }
+    } else if (node.nodeType === 1) { // ELEMENT_NODE
+      children.push(node);
+    }
+    node = next;
+  }
+
+  // 按 DOM 顺序切连续块：每块最多 CHUNK_SIZE 个含公式的元素。
+  // 这样一块覆盖的页面高度可控，滚动优先级的粒度也更细。
+  var chunks = [];
+  var current = [];
+  var mathCount = 0;
+  for (var i = 0; i < children.length; i++) {
+    var child = children[i];
+    current.push(child);
+    if (textHasMath(child.textContent || '')) mathCount++;
+    if (mathCount >= CHUNK_SIZE) {
+      chunks.push(current);
+      current = [];
+      mathCount = 0;
+    }
+  }
+  if (current.length && mathCount > 0) chunks.push(current);
+
+  if (!chunks.length) return;
+
   var pending = chunks.slice();
+  var remaining = chunks.length;
   var queue = Promise.resolve();
+
+  // 便于控制台/自动化排查（不影响正常流程）
+  window.__mathProgressiveState = function () {
+    return { pending: pending.length, remaining: remaining };
+  };
 
   function markRendered(el) {
     if (!el.matches || !el.matches(CV_SELECTOR)) return;
@@ -80,14 +119,14 @@
         if (window.console) {
           console.error('[math-progressive] typeset failed:', err);
         }
+      })
+      .then(function () {
+        remaining--;
+        if (remaining <= 0) {
+          window.__mathProgressiveDone = true;
+        }
       });
     return queue;
-  }
-
-  function take(chunk) {
-    var index = pending.indexOf(chunk);
-    if (index !== -1) pending.splice(index, 1);
-    typeset(chunk);
   }
 
   function viewportHeight() {
@@ -121,7 +160,8 @@
       typeset(chunk);
     }
 
-    // 其余块在空闲时逐块排版
+    // 其余块在空闲时逐块排版：等上一块真正排完再排下一块，
+    // 避免空闲回调把整条队列一次性堆满、退化成连续长任务。
     var ric = window.requestIdleCallback || function (cb) {
       return window.setTimeout(function () {
         cb({ timeRemaining: function () { return 0; } });
@@ -131,8 +171,9 @@
     function idle() {
       if (!pending.length) return;
       var chunk = pending.shift();
-      typeset(chunk);
-      ric(idle, { timeout: 1500 });
+      typeset(chunk).then(function () {
+        if (pending.length) ric(idle, { timeout: 1500 });
+      });
     }
     ric(idle, { timeout: 1500 });
 
@@ -155,6 +196,15 @@
     }, FALLBACK_DELAY);
   }
 
+  var readyTries = 0;
+  var started = false;
+
+  function safeStart() {
+    if (started) return;
+    started = true;
+    start();
+  }
+
   (function whenReady() {
     if (
       window.MathJax &&
@@ -162,7 +212,15 @@
       window.MathJax.startup.promise &&
       window.MathJax.typesetPromise
     ) {
-      window.MathJax.startup.promise.then(start, start);
+      window.MathJax.startup.promise.then(safeStart, safeStart);
+      return;
+    }
+    // MathJax 没加载出来时不要无限轮询空转；
+    // 超过 60s 放弃，交给页面里的兜底脚本/浏览器控制台提示。
+    if (++readyTries >= MAX_READY_TRIES) {
+      if (window.console) {
+        console.warn('[math-progressive] MathJax not ready after 60s, stop waiting.');
+      }
       return;
     }
     window.setTimeout(whenReady, 50);

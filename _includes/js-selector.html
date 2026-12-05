@@ -78,23 +78,51 @@
   <!-- 长文：分块渐进排版（配合 assets/js/data/mathjax.js 的 startup.typeset:false） -->
   <script defer src="{{ '/assets/js/math-progressive.js' | relative_url }}"></script>
   <script>
-    // 兜底：若渐进脚本未加载/未生效，等 MathJax 就绪后整篇排版一次，
-    // 避免 startup.typeset:false 导致公式一直停在源码状态。
+    // 兜底：避免 startup.typeset:false 在渐进脚本缺失/失效时让公式一直停在源码状态。
+    // 判据是“页面上是否真的出现了 mjx-container”，而不是只看标志位，
+    // 这样即使 MathJax 的 startup.promise 卡住也能自救。
     (function () {
+      var startedAt = Date.now();
       var tries = 0;
+      var lastAttempt = 0;
+      var lastCount = -1;
+      var lastProgressAt = Date.now();
+
       function check() {
-        if (window.__mathProgressiveActive) return;
-        if (window.MathJax && window.MathJax.typesetPromise) {
-          window.MathJax.startup.promise.then(function () {
-            if (!window.__mathProgressiveActive) {
-              window.MathJax.typesetPromise();
-            }
-          });
+        if (window.__mathProgressiveDone) return; // 全部块已排完
+
+        if (!window.MathJax || !window.MathJax.typesetPromise) {
+          if (++tries < 240) window.setTimeout(check, 500); // CDN 未就绪，最多等 2 分钟
           return;
         }
-        if (++tries < 120) window.setTimeout(check, 500);
+
+        var count = document.querySelectorAll('mjx-container').length;
+        if (count !== lastCount) {
+          lastCount = count;
+          lastProgressAt = Date.now();
+        }
+
+        var now = Date.now();
+        var elapsed = now - startedAt;
+        var stalled = now - lastProgressAt > 20000;
+        var needFullTypeset =
+          (!window.__mathProgressiveActive && elapsed >= 8000) ||
+          (window.__mathProgressiveActive && count === 0 && elapsed >= 20000) ||
+          (window.__mathProgressiveActive && count > 0 && stalled);
+
+        if (needFullTypeset && now - lastAttempt > 10000) {
+          lastAttempt = now;
+          try {
+            window.MathJax.typesetPromise();
+          } catch (e) {
+            /* 下一轮再试 */
+          }
+        }
+
+        if (++tries < 90) window.setTimeout(check, 2000);
       }
-      window.setTimeout(check, 4000);
+
+      window.setTimeout(check, 2000);
     })();
   </script>
 {% endif %}
