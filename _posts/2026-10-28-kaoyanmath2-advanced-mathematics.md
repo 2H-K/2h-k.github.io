@@ -458,7 +458,7 @@ $$\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}+o(x^4)$$
 
 ### 1.6 函数的连续性
 
-**定义**：$f(x)$ 在 $x_0$ 连续 $\iff \lim_{x\to x_0}f(x)=f(x_0)\iff \lim_{\Delta x\to0}\Delta y=0$。
+**定义**：$f(x)$ 在 $x_0$ 连续 $\iff \lim_{x\to x_0}f(x)=\lim_{\Delta x\to0}f(x_0+\Delta x)=f(x_0)\iff \lim_{\Delta x\to0}\Delta y=\lim_{\Delta x\to0}f(x)-f(x_0)=0$。
 
 **间断点分类**：
 
