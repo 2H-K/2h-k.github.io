@@ -166,6 +166,12 @@ $$\begin{vmatrix}A_{m\times m}&O\\O&B_{n\times n}\end{vmatrix}=|A||B|,\quad \beg
 
 > **【理解】** 副对角分块相当于把 $B$ 的 $n$ 行整体跨过 $A$ 的 $m$ 行，共做 $mn$ 次相邻对换，每次改一次奇偶，故符号为 <span class="hl-red">$(-1)^{mn}$</span>。
 
+右上（左下）那块不是 $O$ 也照样成立，只要有一块是三角：
+
+$$\begin{vmatrix}A&C\\O&B\end{vmatrix}=|A||B|$$
+
+这是"看到分块三角就想拆"的入口，逆矩阵与伴随的对应公式见 §2.5。
+
 **范德蒙行列式**：
 
 $$D_n=\begin{vmatrix}1&1&\cdots&1\\x_1&x_2&\cdots&x_n\\x_1^2&x_2^2&\cdots&x_n^2\\\vdots&\vdots&&\vdots\\x_1^{n-1}&x_2^{n-1}&\cdots&x_n^{n-1}\end{vmatrix}=\prod_{1\le i<j\le n}(x_j-x_i)$$
@@ -374,15 +380,35 @@ $$AB=O\Rightarrow r(A)+r(B)\le n$$
 
 ### 2.5 分块矩阵
 
-**分块对角**：
-
-$$\begin{pmatrix}A&O\\O&B\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&O\\O&B^{-1}\end{pmatrix}$$
-
-$$\begin{pmatrix}O&A\\B&O\end{pmatrix}^{-1}=\begin{pmatrix}O&B^{-1}\\A^{-1}&O\end{pmatrix}$$
-
-**分块转置**：
+**分块乘法**：只有当左矩阵**列**的分法与右矩阵**行**的分法对应得上时才能相乘；分好后按普通乘法"行乘列"，每块当一个元素，<span class="hl-red">块与块之间不能交换位置</span>。转置按块转：
 
 $$\begin{pmatrix}A&B\\C&D\end{pmatrix}^T=\begin{pmatrix}A^T&C^T\\B^T&D^T\end{pmatrix}$$
+
+**分块对角、分块三角的逆**：
+
+$$\begin{pmatrix}A&O\\O&B\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&O\\O&B^{-1}\end{pmatrix},\qquad \begin{pmatrix}O&A\\B&O\end{pmatrix}^{-1}=\begin{pmatrix}O&B^{-1}\\A^{-1}&O\end{pmatrix}$$
+
+$$\begin{pmatrix}A&C\\O&B\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&-A^{-1}CB^{-1}\\O&B^{-1}\end{pmatrix}$$
+
+**分块三角的行列式**：
+
+$$\begin{vmatrix}A&C\\O&B\end{vmatrix}=|A||B|$$
+
+对角块是 $C=O$ 的特例；副对角那一支还要乘 $(-1)^{mn}$，两个基本式子见 §1.4。
+
+**分块阵的伴随**（$A,B$ 为方阵）：
+
+$$\begin{pmatrix}A&C\\O&B\end{pmatrix}^{*}=\begin{pmatrix}|B|A^*&-A^*CB^*\\O&|A|B^*\end{pmatrix},\qquad \begin{pmatrix}O&B\\A&O\end{pmatrix}^{*}=\begin{pmatrix}O&|B|A^*\\|A|B^*&O\end{pmatrix}$$
+
+记法：<span class="hl-green">$|B|$ 一定配 $A^*$、$|A|$ 一定配 $B^*$</span>，<span class="hl-red">别顺手写成 $|A|A^*$</span>；$C\ne O$ 时只有右上（或左下）那一格多出一项，<span class="hl-orange">顺序按 $C$ 的位置走</span>——$C$ 在右上写 $A^*CB^*$，$C$ 在左下写 $B^*CA^*$，<span class="hl-red">掉个个儿就错</span>。2009 数二 7 考副对角这一条，2023 数二 8 考上三角这一条（$C=E$，那一格就是 $-A^*B^*$）。
+
+**分块阵的秩**：
+
+$$r\begin{pmatrix}A&O\\O&B\end{pmatrix}=r(A)+r(B),\qquad r\begin{pmatrix}A&C\\O&B\end{pmatrix}\ge r(A)+r(B)$$
+
+（上三角的秩不一定正好相加；$r(A,AB)=r(A)$ 那种题用的是"分块乘法不改变列空间"，见 §2.1 的 $AB=C$。）
+
+**分块初等变换**（了解）：把块当元素做行（列）变换，前提是乘上去的块可逆。用它可以把 $\begin{pmatrix}A&C\\O&B\end{pmatrix}$ 一步化成对角块，比逐元素消元快。
 
 ### 2.6 矩阵高次幂（五个思路）
 
