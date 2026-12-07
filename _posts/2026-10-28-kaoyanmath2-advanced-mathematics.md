@@ -574,7 +574,7 @@ $$f'(x_0)\text{ 存在}\iff f'_-(x_0)=f'_+(x_0)$$
 
 由此得到两层：
 
-- <span class="hl-green">充分条件（考试够用）</span>：$h\to0$ 时 $\alpha\to0$，且 $\alpha$ 在 $0$ 的两侧各自连续严格单调、分母就是 $\alpha$（如 $\alpha=h,\ \sin h,\ e^h-1$）。这时 $\alpha$ 是去心邻域之间的连续一一换元，$h\to0\iff\alpha\to0$，差商只是重编号，<span class="hl-green">"极限存在 ⇔ 可导"</span>。
+- <span class="hl-green">充分条件（考试够用）</span>：$h\to0$ 时 $\alpha\to0$，且 $\alpha$ 在 $0$ 的两侧各自连续严格单调、分母就是 $\alpha$（如 $\alpha=h,\ \sin h,\ e^h-1,\ \ln(1-h)$；注意 $\ln(1-h)\sim-h$，$h>0$ 时取负、$h<0$ 时取正，恰好覆盖两侧）。这时 $\alpha$ 是去心邻域之间的连续一一换元，$h\to0\iff\alpha\to0$，差商只是重编号，<span class="hl-green">"极限存在 ⇔ 可导"</span>。
 - <span class="hl-orange">必要条件</span>：$\alpha$ 的像集要覆盖 $0$ 的一个去心邻域，只取单侧（$x^2$、$1-\cos h$）一定不满足。
 
 <span class="hl-green">单调换元保等价，单侧增量只给单侧导数</span>。
@@ -627,7 +627,7 @@ $$f'(x_0)\text{ 存在}\iff f'_-(x_0)=f'_+(x_0)$$
 
 > <span class="hl-red">复合增量替换同理</span>：$f(x_0+\alpha)-f(x_0)\sim f'(x_0)\alpha$ 只有在 $f'(x_0)$ 已知时才是化简工具，不能反过来当作可导的判据。
 
-#### 2.1.3 阶数换算：比值趋于零时能否可导
+#### 2.1.3 阶数换算：比值趋于零时能否可导 {#sec-2-1-3}
 
 **主判据：看 $f$ 相对增量 $\alpha=x-x_0$ 的阶。** 设 $f$ 在 $x_0$ 连续、$f(x_0)=0$，要判的就是 $\dfrac{f(x)}{\alpha}$，阶数直接决定结局：
 
@@ -657,6 +657,18 @@ $$\frac{f(x)}{\alpha}=\underbrace{\frac{f(x)}{g(x)}}_{\to0}\cdot\underbrace{\fra
 > <span class="hl-red">关键：$0\cdot\infty$ 是未定式，照样判不出可导性</span>。只凭 $\frac{f}{g}\to0$ 加上"$g$ 低阶"这两个条件，可导与不可导两种结局都能造出来，必须回到主判据看 $f$ 自己的阶。
 
 **例**：$\lim_{x\to0}\dfrac{f(x)}{x^{1/3}}=0$（$g=x^{1/3}$ 是低阶，正落在 $0\cdot\infty$）。取 $f(x)=\lvert x\rvert^{2/3}$，则 $\frac{f}{g}=\lvert x\rvert^{1/3}\to0$，但 $\frac{f}{\alpha}=\dfrac{\lvert x\rvert^{2/3}}{x}$ 两侧分别趋于 $\pm\infty$，不可导；取 $f(x)=\lvert x\rvert^{4/3}$，同一极限仍为 $0$，而 $\frac{f}{\alpha}\to0$，$f'(0)=0$。同一条件下两种结局都有，可见 $0\cdot\infty$ 时条件不足。
+
+**分母与增量不同阶时**（判定题最常见的隐藏陷阱）：若分母是 $h^k$、真实增量是 $\alpha(h)$，先恒等变形
+
+$$\frac{f(\alpha)}{h^k}=\frac{f(\alpha)}{\alpha}\cdot\frac{\alpha}{h^k}$$
+
+再只看第二个因子 $\dfrac{\alpha}{h^k}$：
+
+- 趋于 $C\ne0$（同阶）：与 $\dfrac{f(\alpha)}{\alpha}$ 同存亡，可判可导；
+- 趋于 $0$（$\alpha$ 是 $h^k$ 的高阶无穷小，如 $\alpha=\tan h-\sin h\sim\dfrac{h^3}{2}$、$k=2$）：外层因子把比值压向 $0$，即使 $\dfrac{f(\alpha)}{\alpha}$ 发散，乘积仍可能有限，是 $0\cdot\infty$，<span class="hl-red">无法判定</span>；
+- 趋于 $\infty$：同理无法判定。
+
+所以判定前先核对"分母是不是真实增量的同阶量"；不是，就必须回到主判据看 $f$ 自己相对 $\alpha$ 的阶。
 
 > <span class="hl-red">易错</span>：当 $g$ 与 $\alpha$ 同阶时，给的 $\frac{f}{g}\to0$ 说明 $f$ 比 $g$ 高阶，导出的是 $f'(x_0)=0$，<span class="hl-orange">并非非零导数</span>。"$f/g\to0$ ⇒ 有限非零导数"是错误表述；想要非零导数，得 $f$ 本身与 $\alpha$ 同阶，即 $\frac{f}{g}\to A\ne0$ 且 $g\sim c\alpha$，此时 $f'(x_0)=A\cdot c$。
 
@@ -1128,6 +1140,7 @@ $t=1$ 时 $\dfrac{dS}{dt}=2\,\text{cm}^2/\text{s}$。
 12. <span class="hl-red">单点导数符号 ≠ 邻域性态</span>：$f'(x_0)>0$ 只保证曲线在 $x_0$ 处**穿过**水平线，不保证邻域单调；要"邻域"结论必须让该导数在 $x_0$ 连续（保号性）。$f''(x_0)$ 存在 $\Rightarrow f'$ 在 $x_0$ 连续，所以 B 型命题成立；但 $f''$ 本身可以不连续，D 型命题不成立（§2.5）。
 13. 严格性的来源是"等号只在有限个点"：区间上 $f'\ge0$（$f''\ge0$）且等号仅在有限点成立，仍是严格单增（凹）；$x^3$、$x^4$ 在 $0$ 处导数为 $0$，正好是 A、C 的反例（§2.5）。
 14. <span class="hl-red">充要性证明不拆方向就动不了笔</span>：$\iff$ 先拆必要、充分；要证"全区间 $f''\ge0$"这类结论，充分性走反证，靠 $f''$ 连续把单点坏点扩成邻域，再在该邻域用必要性结论（§2.4.1，2022 数二 21）。反证的三步与量词否定表见 §2.4.2。
+15. <span class="hl-red">分母与增量不同阶、多出因子趋 $0$ 时，极限存在也推不出可导</span>：这属于 $0\cdot\infty$，须回到主判据，见 [§2.1.3](#sec-2-1-3)。
 
 ---
 
