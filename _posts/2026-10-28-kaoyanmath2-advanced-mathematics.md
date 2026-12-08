@@ -177,6 +177,16 @@ $$\arcsin x+\arccos x=\frac{\pi}{2},\quad \arctan x+\operatorname{arccot}x=\frac
 - 左极限 $f(x_0^-)$、右极限 $f(x_0^+)$；
 - 极限存在 $\iff$ 左右极限都存在且相等。
 
+**三类必分左右（或必分 $+\infty$ / $-\infty$）的结构**：算之前先认结构，漏一侧就是整题错，这一行不是背定义。
+
+| 结构 | 分叉点 | 两侧去向 |
+|---|---|---|
+| 分段函数在分界点；含 $\lvert x\rvert$、$\sqrt{x^2}$、$\ln\lvert x\rvert$、$\dfrac{x}{\lvert x\rvert}$ 的式子 | 分界点、绝对值变号点（多为 $0$） | 两侧表达式不同，各代各的支；$\dfrac{x}{\lvert x\rvert}$ 左 $-1$、右 $1$ |
+| $e^{1/x}$、$e^{1/(x-x_0)}$、$a^{1/x}$，以及 $e^x$ 在 $x\to\pm\infty$ | $x_0$，或 $\infty$ 的两个方向 | $\frac1x$ 把 $0^+$、$0^-$ 送到 $+\infty$、$-\infty$，指数一端 $+\infty$、一端 $0$（$a<1$ 时两端对调）；$e^x$ 在 $+\infty$ 为 $+\infty$、$-\infty$ 为 $0$ |
+| $\arctan\dfrac{1}{x-x_0}$、$\operatorname{arccot}\dfrac{1}{x-x_0}$，以及 $\arctan x$、$\operatorname{arccot}x$ 在 $x\to\pm\infty$ | $x_0$，或 $\infty$ 的两个方向 | 反正切的自变量一端 $+\infty$、一端 $-\infty$：$\arctan$ 左 $-\frac\pi2$、右 $\frac\pi2$；$\arccot$ 左 $\pi$、右 $0$；$x\to\pm\infty$ 时 $\arctan x\to\pm\frac\pi2$、$\operatorname{arccot}x\to0,\pi$ |
+
+> 认法只有一条：问极限过程在分界点两侧走的是不是同一支。分段换支、指数在两端发散方向相反、反正切自变量在两端符号相反，三种是同一件事的不同外衣。两侧都算完再下结论：相等写"极限存在"，不等写"不存在"并注明两个单侧值。
+
 **性质**：唯一性、局部有界性、局部保号性。
 
 **函数极限与数列极限的关系**：
@@ -191,6 +201,10 @@ $$\arcsin x+\arccos x=\frac{\pi}{2},\quad \arctan x+\operatorname{arccot}x=\frac
 $$\lim_{x\to0}\frac{\sin x}{x}=1,\qquad \lim_{x\to\infty}\left(1+\frac{1}{x}\right)^x=e\ \left(\text{即}\ \lim_{x\to0}(1+x)^{1/x}=e\right)$$
 
 </div>
+
+**复合函数的极限**：设 $\lim_{x\to x_0}g(x)=k$，$\lim_{u\to k}f(u)=A$。若 $g(x)\ne k$ 于 $x_0$ 的某去心邻域，或 $f$ 在 $k$ 连续（即 $f(k)=A$），则 $\lim_{x\to x_0}f(g(x))=A$。
+
+> 两个条件缺一不可，教材写的是充分条件，别当充要条件用。内层恒取 $k$ 而 $f(k)$ 无定义时，复合式在去心邻域内处处无定义，极限不存在；$f(k)$ 有定义但 $f(k)\ne A$ 时，复合恒等于 $f(k)$，极限是 $f(k)$ 而不是 $A$。两档反例见附录 6"极限"。
 
 ### 1.4 无穷小与无穷大
 
@@ -496,6 +510,8 @@ $$\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}+o(x^4)$$
 
 两行反例在附录 6"连续与区间"。
 
+**同一机制的另一面**：内层值域退化，既能绕开外层的坏点，也能正好撞上它。$g(x)\equiv k$ 而 $f(k)$ 无定义时，$f(g(x))$ 处处无定义；$f(k)$ 有定义但 $f(k)\ne\lim_{u\to k}f(u)$ 时，复合恒等于 $f(k)$，极限被钉在这个值上，与直接代外层极限的结果不同。条件和两档反例见 §1.3、附录 6"极限"。
+
 **闭区间上连续函数的性质**：
 
 1. 有界性与最大值最小值定理；
@@ -528,6 +544,7 @@ $$\text{原式}=\lim_{x\to0}\frac{\frac13x^3}{x^2\cdot 2x}=\frac16$$
 8. $n$ 项和到底用夹逼还是定积分定义，判据是"变化部分与主体同量级还是次量级"（见 §1.5.2）。
 9. <span class="hl-red">中值定理给的是"阶"不是"系数"</span>：差商型 $\frac{f(A)-f(B)}{A-B}$ 可直接用中值定理得 $f'(a)$，但裸的 $f(A)-f(B)$ 只能定阶，精确值要靠和差化积 / 泰勒（见 §1.5.4）。
 10. 选择题不会下手造反例 → 查<span class="hl-green">附录 6 · 反例总库</span>，按那里的构造顺序试。
+11. 复合求极限先查内层会不会取到外层的无定义点或断点：解 $g(x)=k$ 看解集（整段区间即恒取，有限孤立点缩小 $\delta$ 邻域可避开），再查 $f$ 在 $k$ 是否连续；两条都不满足就<span class="hl-red">不能直接代外层极限</span>（§1.3）。
 
 ## 第二章 一元函数微分学
 
@@ -2496,12 +2513,17 @@ $$(D^2+pD+q)y=f(x)\quad\Rightarrow\quad y^*=\frac{1}{D^2+pD+q}f(x)=F(D)^{-1}f(x)
 | 极限 | 有界数列 $\Rightarrow$ 收敛 | $(-1)^n$，偶、奇子列极限不同 | §1.2 |
 | 极限 | $a_n>0$ 时 $a_n\to0$ $\Rightarrow$ 部分和 $S_n$ 有界 | $a_n\equiv1$：收敛于 $1$，但 $S_n=n$ | §1.2 |
 | 极限 | 无界 $\Rightarrow$ 趋于 $+\infty$ | $U_n=1+n$（$n$ 奇）、$1$（$n$ 偶）：无界，但偶数子列恒为 $1$ | §1.2 |
+| 极限 | 无界 $\Rightarrow$ 是无穷大（$\lvert a_n\rvert\to\infty$） | $(-1)^nn$：无界，但偶子列 $+\infty$、奇子列 $-\infty$，$\lvert a_n\rvert$ 不趋于无穷 | §1.2 |
+| 极限 | 有界 $\times$ 无界 $\Rightarrow$ 无界 | $(0,1)$ 上 $f(x)=x$、$g(x)=\frac1x$：$f$ 有界、$g$ 无界，乘积恒为 $1$ | §1.4 |
 | 极限 | 和 / 积的极限存在 $\Rightarrow$ 各项极限存在 | $\sin\frac1x$ 与 $-\sin\frac1x$；$(-1)^n$ 与自身相乘 | §1.3 |
 | 极限 | 外层收敛 $\Rightarrow$ 里层收敛 | $x_n=(-1)^n\frac{\pi}{2}$：$\cos x_n\to0$，$x_n$ 不收敛 | §1.3 |
 | 极限 | 洛必达所得导数比值无极限 $\Rightarrow$ 原极限不存在 | $\frac{x+\sin x}{x}$，$x\to\infty$ | §1.5.3 |
 | 极限 | 等价无穷小可在加减中逐项替换 | $3\sin x-\sin 3x$（逐项替换得 $3x-3x=0$，实为 $4x^3$）；$x-\tan x$ | §1.4 |
 | 极限 | $\alpha\sim\beta\Rightarrow\alpha^2\sim\beta^2$ 的逆 | $\beta=-\alpha$：平方后等价，但 $\frac\alpha\beta\to-1$ | §1.4 |
 | 极限 | $f=o(g)\Rightarrow f+g=o(g)$ 或 $fg=o(f^2)$ | $f=x^2,\ g=x$：$\frac{f+g}g\to1$，$\frac{fg}{f^2}=\frac1x\to\infty$ | §1.4 |
+| 极限 | 收敛 $\Rightarrow$ 单调；无穷小之比必有极限 | $\frac{(-1)^n}{n}\to0$，但符号交替、不单调；与 $\frac1n$ 的比值是 $(-1)^n$，无极限，故既不同阶也不等价 | §1.4 |
+| 极限 | 复合求极限可省"内层不取 $k$" | $g(x)\equiv k$ 而 $f(k)$ 无定义（$f(u)=\frac{u^2-1}{u-1}$、$k=1$）：$f(g(x))$ 处处无定义，极限不存在 | §1.3 |
+| 极限 | 复合极限必等于外层极限 $\lim_{u\to k}f(u)$ | $f(u)=0\ (u\ne0)$、$f(0)=1$，$g(x)\equiv0$：复合恒为 $1$，而 $\lim_{u\to0}f(u)=0$ | §1.3 |
 | 连续与区间 | 连续 $\Rightarrow$ 可导 | $\lvert x\rvert$ 在 $0$ | §2.1 |
 | 连续与区间 | 开区间上连续且有界 $\Rightarrow$ 能取到最值 | $f(x)=x$ 在 $(0,1)$ | §1.6 |
 | 连续与区间 | 零点定理缺连续 / 闭区间仍有零点 | $f(x)=\operatorname{sgn}x\ (x\ne0),\ f(0)=1$；$\frac1x$ 在 $(0,1)$ | §1.6 |
@@ -2537,7 +2559,7 @@ $$(D^2+pD+q)y=f(x)\quad\Rightarrow\quad y^*=\frac{1}{D^2+pD+q}f(x)=F(D)^{-1}f(x)
 1. <span class="hl-green">初等函数库</span>：$x$、$x^2$、$\sin x$、$\tan x$、$\operatorname{arctan}x$、$e^x$、$\ln x$、$1/x$；
 2. <span class="hl-green">章首特殊函数</span>：$\lvert x\rvert$、$\operatorname{sgn}x$、$[x]$、$\{x\}$；
 3. <span class="hl-green">振荡型</span>：$\sin\frac1x$、$x\sin\frac1x$、$(-1)^n$；
-4. <span class="hl-green">分段函数</span>：左右各写一截，或只改单点函数值；
+4. <span class="hl-green">分段函数与单点改造</span>：左右各写一截；或 $f(x)\equiv c\ (x\ne x_0)$、$f(x_0)=d$——只改点值不改邻域，极限与积分值都不动，受影响的是函数值、连续、可导、介值前提（出口：可去间断、极限存在而不可导、端点同号无零点、单点造极值）；
 5. <span class="hl-green">乘积 / 平移破坏</span>：周期 $\times$ 多项式、周期 $+$ 线性（样板：§1.1.3 例 1 的 $x\tan x$）；
 6. <span class="hl-green">定义域 / 区间类型</span>：定义域不对称、开区间对闭区间、一点挖洞。
 
