@@ -736,6 +736,14 @@ $$(u\pm v)'=u'\pm v',\quad (uv)'=u'v+uv',\quad \left(\frac uv\right)'=\frac{u'v-
 
 **复合函数求导（链式法则）**：$\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$。
 
+**幂指函数求导**：$y=u(x)^{v(x)}$ 写成 $y=e^{v\ln u}$，则
+
+$$y'=u^v\left(v'\ln u+\frac{vu'}{u}\right)$$
+
+两边取对数再隐式求导得到同一结果，两种写法选一种即可。前提是讨论区间内 $u>0$；$\ln u$ 无定义时不能取对数，$u<0$ 的情形要按 $v$ 取整数等条件单独处理。
+
+**对数求导法**：多因子连乘、连除、根式、幂塔，先取对数再求导，把乘除降成加减，比直接套链式少写一层根号和分式。
+
 ### 2.3 高阶导数与微分
 
 **高阶导数**：$f''(x)=\lim_{\Delta x\to0}\frac{f'(x+\Delta x)-f'(x)}{\Delta x}$。
