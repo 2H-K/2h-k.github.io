@@ -756,6 +756,12 @@ $$(\sin x)^{(n)}=\sin\left(x+\frac{n\pi}{2}\right),\quad (\cos x)^{(n)}=\cos\lef
 
 $$[\ln(1+x)]^{(n)}=(-1)^{n-1}\frac{(n-1)!}{(1+x)^n},\quad (x^\mu)^{(n)}=\mu(\mu-1)\cdots(\mu-n+1)x^{\mu-n}$$
 
+$$(\ln x)^{(n)}=(-1)^{n-1}\frac{(n-1)!}{x^n},\quad \left(\frac1{ax+b}\right)^{(n)}=\frac{(-1)^n n!\,a^n}{(ax+b)^{n+1}}$$
+
+$$(e^{ax+b})^{(n)}=a^n e^{ax+b},\quad [\sin(ax+b)]^{(n)}=a^n\sin\left(ax+b+\frac{n\pi}{2}\right),\quad [\cos(ax+b)]^{(n)}=a^n\cos\left(ax+b+\frac{n\pi}{2}\right)$$
+
+内层带系数的三行，每求一次导多乘一个 $a$：指数型给 $a^n$，正弦余弦同样给 $a^n$，只有相位加 $\frac{n\pi}{2}$；$a=1$ 时退回上面不含系数的版本。$\frac1{ax+b}$ 一行的 $a^n$ 与分母的 $n+1$ 次方是最常丢的两处。
+
 **莱布尼茨公式**：
 
 $$(uv)^{(n)}=\sum_{k=0}^n C_n^k u^{(k)}v^{(n-k)}$$
