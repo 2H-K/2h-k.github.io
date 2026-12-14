@@ -650,20 +650,20 @@ $n$ 个方程 $n$ 个未知数，<span class="hl-orange">$\lvert A\rvert \ne0$</
 
 **同解方程组**：<span class="hl-green">$Ax=0$ 与 $A^TAx=0$ 同解</span>（因为 $x^TA^TAx=\lVert Ax\rVert^2=0\iff Ax=0$）。
 
-<span class="hl-red">$Ax=0$ 与 $AA^Tx=0$ 一般不同解</span>：$AA^Tx=0\iff A^Tx=0$，说的是 $A^T$ 的核，只有当 $\ker A=\ker A^T$（如 $A$ 对称）时才与 $Ax=0$ 同解。反例 $$A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$$：$Ax=0\Rightarrow x_1=-x_2$，而 $$AA^T=\begin{pmatrix}2&0\\0&0\end{pmatrix}\Rightarrow x_1=0$$，两者解集不同。
+<span class="hl-red">$Ax=0$ 与 $AA^Tx=0$ 一般不同解</span>：$AA^Tx=0\iff A^Tx=0$，说的是 $A^Tx=0$ 的解集，只有当 $A^Tx=0$ 与 $Ax=0$ 解集相同（如 $A$ 对称）时才与 $Ax=0$ 同解。反例 $$A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$$：$Ax=0\Rightarrow x_1=-x_2$，而 $$AA^T=\begin{pmatrix}2&0\\0&0\end{pmatrix}\Rightarrow x_1=0$$，两者解集不同。
 
 **公共解**：联立 $$\begin{pmatrix}A\\B\end{pmatrix}x=0$$。
 
 - <span class="hl-green">有非零公共解 $$\iff r\begin{pmatrix}A\\B\end{pmatrix}<n$$</span>；
 - 只有零公共解 $$\iff r\begin{pmatrix}A\\B\end{pmatrix}=n$$。
 
-**解集的包含关系**：$Ax=0$ 的解**都是** $Bx=0$ 的解（即 $\ker A\subseteq\ker B$），<span class="hl-orange">充要条件是</span>
+**解集的包含关系**：$Ax=0$ 的解**都是** $Bx=0$ 的解（即 $Ax=0$ 的解集包含于 $Bx=0$ 的解集），<span class="hl-orange">充要条件是</span>
 
 $$r\begin{pmatrix}A\\B\end{pmatrix}=r(A)$$
 
 （此时必有 $r(A)\ge r(B)$）。
 
-> **【理解】** $\ker A=(\text{A 的行空间})^\perp$，故 $\ker A\subseteq\ker B$ 等价于"B 的行向量组被 A 的行向量组张成"，即 $$r\begin{pmatrix}A\\B\end{pmatrix}=r(A)$$。与"同解"的 $$r(A)=r(B)=r\begin{pmatrix}A\\B\end{pmatrix}$$ 对照记忆：**同解要两边都含，包含只要一头含**。
+> **【理解】** $Ax=0$ 的解集就是"与 $A$ 的每个行向量都正交的向量全体"（即 $A$ 的行空间的正交补），故"$Ax=0$ 的解都是 $Bx=0$ 的解"等价于"B 的行向量组被 A 的行向量组张成"，即 $$r\begin{pmatrix}A\\B\end{pmatrix}=r(A)$$。与"同解"的 $$r(A)=r(B)=r\begin{pmatrix}A\\B\end{pmatrix}$$ 对照记忆：**同解要两边都含，包含只要一头含**。
 
 ### 4.6 题型：含参线性方程组的讨论
 
@@ -778,9 +778,9 @@ $$|A|=|B|,\quad \operatorname{tr}(A)=\operatorname{tr}(B),\quad r(A)=r(B),\quad 
 - 充要条件：每个 $k_i$ 重特征值 $\lambda_i$ 满足 <span class="hl-green">$n-r(\lambda_i E-A)=k_i$</span>（即 $r(\lambda_i E-A)=n-k_i$）；
 - 充分条件：$A$ 有 $n$ 个不同特征值。
 
-**代数重数与几何重数**：特征值 $\lambda_i$ 在特征方程中的重数叫**代数重数**（即 $k_i$），对应特征子空间的维数叫**几何重数**，即
+**代数重数与几何重数**：特征值 $\lambda_i$ 在特征方程中的重数叫**代数重数**（即 $k_i$），对应特征子空间的维数叫**几何重数**，即齐次方程组 $(\lambda_iE-A)x=0$ 的解空间维数
 
-$$g_i=\dim\ker(\lambda_iE-A)=n-r(\lambda_iE-A)$$
+$$g_i=n-r(\lambda_iE-A)$$
 
 <span class="hl-green">恒有 $1\le g_i\le k_i$</span>（几何重数不超过代数重数）。于是"可对角化"可改述为：<span class="hl-green">每个特征值的几何重数等于代数重数</span>。$g_i<k_i$ 时称 $\lambda_i$ **亏损**，矩阵不可对角化。
 
