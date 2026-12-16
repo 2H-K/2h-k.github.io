@@ -1670,6 +1670,12 @@ $x=0$、$x=1$ 都是瑕点，取 $\frac12$ 拆分。$x\to0^+$ 时 $\dfrac{1}{\sq
 
 拆 $\displaystyle\int_0^1+\int_1^{+\infty}$：$p\ge1$ 时瑕点段（$0$ 附近）发散；$p\le1$ 时无穷限段发散。两段收敛的 $p$ 范围分别是 $p<1$ 与 $p>1$，<span class="hl-red">交集为空</span>——这就是"含参讨论敛散性"选择题的标准出处：答案必须让**每个异常点各自的 $p$ 条件同时成立**，取交集。
 
+同一因子在两个端点的近似可能不同，不能把一个等价式沿整个区间用到底。例如
+
+$$\int_0^{+\infty}\frac{\arctan x}{x^p(x+1)}\,dx.$$
+
+$x\to0^+$ 时 $\arctan x\sim x$、$x+1\sim1$，被积函数 $\sim x^{1-p}$，瑕积分收敛要求 $1-p>-1$，即 $p<2$；$x\to+\infty$ 时 $\arctan x\to\frac\pi2$、$x+1\sim x$，被积函数 $\sim\frac\pi2x^{-p-1}$，无穷限积分收敛要求 $p+1>1$，即 $p>0$。两段条件取交集得 $0<p<2$；$p=0$ 或 $p=2$ 都对应端点处的 $1/x$ 型发散。
+
 **例 3（内部瑕点，牛莱反例）**：$\displaystyle\int_{-1}^1\frac{dx}{x^2}$。
 
 <span class="hl-red">错解</span>：$\left[-\dfrac1x\right]_{-1}^{1}=-1-1=-2$。错在 $x=0$ 是瑕点，被积函数在 $[-1,1]$ 上不连续，牛莱不适用。正确做法：在 $0$ 处拆分，$\displaystyle\int_0^1\frac{dx}{x^2}$ 中 $p=2\ge1$ 发散 ⇒ 原积分发散。<span class="hl-orange">自检</span>：被积函数恒正，结果必为正，$-2$ 本身就荒谬（附录 3 符号检查）。
